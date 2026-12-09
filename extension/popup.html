@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>窗口切换器</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <img class="logo" src="icons/window-48.png" alt="" width="32" height="32">
+      <h1>窗口切换器</h1>
+      <span id="count" class="count" aria-live="polite"></span>
+    </header>
+    <main>
+      <div class="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="search" type="search" placeholder="搜索窗口名称" aria-label="搜索窗口名称" autocomplete="off">
+      </div>
+      <p id="scope" class="scope" role="status">正在读取窗口…</p>
+      <p id="feedback" class="feedback" role="status" hidden></p>
+      <ul id="windows" class="windows" aria-label="浏览器窗口"></ul>
+      <p id="empty" class="empty" role="status">正在读取窗口…</p>
+    </main>
+    <dialog id="rename-dialog" aria-labelledby="rename-title">
+      <form id="rename-form">
+        <h2 id="rename-title">重命名窗口</h2>
+        <label for="window-name">窗口名称</label>
+        <input id="window-name" type="text" maxlength="60" autocomplete="off"
+          aria-describedby="rename-hint" autofocus>
+        <p id="rename-hint" class="hint">留空并保存，可恢复默认名称。</p>
+        <p id="rename-error" class="feedback" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button id="cancel" class="secondary" type="button">取消</button>
+          <button id="save" class="primary" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+    <template id="window-row">
+      <li class="window-row">
+        <button type="button" class="window-target">
+          <span class="window-icon" aria-hidden="true"></span>
+          <span class="window-details">
+            <span class="window-name"></span>
+            <span class="window-meta"></span>
+          </span>
+          <span class="window-state"></span>
+        </button>
+        <button type="button" class="edit">
+          <span class="edit-icon" aria-hidden="true"></span>
+        </button>
+      </li>
+    </template>
+  </body>
+</html>

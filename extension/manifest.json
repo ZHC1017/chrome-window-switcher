@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "窗口切换器",
+  "version": "2.0.0",
+  "minimum_chrome_version": "123",
+  "description": "在 Mac 上查看、命名和切换多个 Chrome 个人资料的窗口。",
+  "permissions": [
+    "storage",
+    "nativeMessaging"
+  ],
+  "icons": {
+    "16": "icons/window-16.png",
+    "32": "icons/window-32.png",
+    "48": "icons/window-48.png",
+    "128": "icons/window-128.png"
+  },
+  "action": {
+    "default_title": "窗口切换器",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/window-16.png",
+      "32": "icons/window-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0H0RuuZMGTh/llzTjNI1bADdocloil54HlV6r8UOICeriWbvt4jiIE0onH3ab8IZlaQ6ZgCzjmPhHXZGplfmX4d3CNBJz49ykTVbZzqLltT4mza+/lUFIqKePn2RFs4nRmAKR2uDYNwIFg9PpSdEj0YmVszv/pbgxItJpeSJRx+WLRvWYlP5Db0qsvWKl4pWG9PaKTuE4pHllcEVrbojxtM1BtWBg7vChHx9Pp5+XY5LMk3VxjsBV6Z5aFkCRNp7CH0o96wi5rV2nF44mjgpI8ok3duLl+1Jw8DU1BUep9RZNTmvrSuFQabSqRoHdkA/ZbkYMl7oamkvcR/fnGPENwIDAQAB",
+  "incognito": "not_allowed"
+}

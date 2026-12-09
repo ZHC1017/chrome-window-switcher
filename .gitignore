@@ -1,0 +1,7 @@
+.DS_Store
+/dist/
+*.pem
+*.p12
+*.mobileprovision
+.env
+.env.*
